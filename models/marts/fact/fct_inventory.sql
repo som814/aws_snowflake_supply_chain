@@ -1,0 +1,69 @@
+SELECT
+    I.INVENTORY_ID,
+
+    D.FULL_DATE,
+    D.YEAR,
+    D.MONTH_NAME,
+
+    P.PRODUCT_ID,
+    P.PRODUCT_NAME,
+    P.CATEGORY,
+
+    F.FACILITY_ID,
+    F.FACILITY_NAME,
+    F.COUNTRY,
+    F.CITY,
+
+    I.STOCK_LEVEL,
+    I.SAFETY_STOCK_LEVEL,
+    I.REORDER_POINT,
+    I.STOCK_STATUS,
+    I.REORDER_REQUIRED,
+
+    I.STOCK_LEVEL - I.SAFETY_STOCK_LEVEL
+        AS STOCK_VS_SAFETY_STOCK
+
+FROM {{ ref('stg_inventory') }} I
+
+LEFT JOIN {{ ref('dim_date') }} D
+    ON I.DATE_KEY = D.DATE_KEY
+
+LEFT JOIN {{ ref('dim_product') }} P
+    ON I.PRODUCT_ID = P.PRODUCT_ID
+
+LEFT JOIN {{ ref('dim_facility') }} F
+    ON I.FACILITY_ID = F.FACILITY_ID   SELECT
+    I.INVENTORY_ID,
+
+    D.FULL_DATE,
+    D.YEAR,
+    D.MONTH_NAME,
+
+    P.PRODUCT_ID,
+    P.PRODUCT_NAME,
+    P.CATEGORY,
+
+    F.FACILITY_ID,
+    F.FACILITY_NAME,
+    F.COUNTRY,
+    F.CITY,
+
+    I.STOCK_LEVEL,
+    I.SAFETY_STOCK_LEVEL,
+    I.REORDER_POINT,
+    I.STOCK_STATUS,
+    I.REORDER_REQUIRED,
+
+    I.STOCK_LEVEL - I.SAFETY_STOCK_LEVEL
+        AS STOCK_VS_SAFETY_STOCK
+
+FROM {{ ref('stg_inventory') }} I
+
+LEFT JOIN {{ ref('dim_date') }} D
+    ON I.DATE_KEY = D.DATE_KEY
+
+LEFT JOIN {{ ref('dim_product') }} P
+    ON I.PRODUCT_ID = P.PRODUCT_ID
+
+LEFT JOIN {{ ref('dim_facility') }} F
+    ON I.FACILITY_ID = F.FACILITY_ID    

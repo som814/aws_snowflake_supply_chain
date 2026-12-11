@@ -1,0 +1,10 @@
+SELECT
+    FACILITY_ID,
+    FACILITY_KEY,
+    FACILITY_NAME,
+    COUNTRY,
+    CITY,
+    FACILITY_TYPE,
+    SPECIALIZATION,
+    ANNUAL_CAPACITY
+FROM {{ ref('stg_facility') }}

@@ -1,0 +1,49 @@
+SELECT
+    SH.SHIPMENT_ID,
+    SH.TRACKING_NUMBER,
+
+    SD.FULL_DATE AS SHIP_DATE,
+    DD.FULL_DATE AS DELIVERY_DATE,
+
+    C.CUSTOMER_ID,
+    C.CUSTOMER_NAME,
+    C.COUNTRY AS CUSTOMER_COUNTRY,
+
+    P.PRODUCT_ID,
+    P.PRODUCT_NAME,
+    P.CATEGORY,
+
+    F.FACILITY_ID,
+    F.FACILITY_NAME,
+    F.CITY AS FACILITY_CITY,
+
+    SH.QUANTITY,
+    SH.CARRIER,
+    SH.SHIPMENT_STATUS,
+    SH.DELIVERY_STATUS,
+    SH.SHIPPING_COST,
+    SH.TOTAL_WEIGHT_KG,
+    SH.DELAY_REASON,
+
+    DATEDIFF(
+        'DAY',
+        SD.FULL_DATE,
+        DD.FULL_DATE
+    ) AS DELIVERY_DAYS
+
+FROM {{ ref('stg_shipment') }} SH
+
+LEFT JOIN {{ ref('dim_date') }} SD
+    ON SH.SHIP_DATE_KEY = SD.DATE_KEY
+
+LEFT JOIN {{ ref('dim_date') }} DD
+    ON SH.DELIVERY_DATE_KEY = DD.DATE_KEY
+
+LEFT JOIN {{ ref('dim_customer') }} C
+    ON SH.CUSTOMER_ID = C.CUSTOMER_ID
+
+LEFT JOIN {{ ref('dim_product') }} P
+    ON SH.PRODUCT_ID = P.PRODUCT_ID
+
+LEFT JOIN {{ ref('dim_facility') }} F
+    ON SH.FACILITY_ID = F.FACILITY_ID   

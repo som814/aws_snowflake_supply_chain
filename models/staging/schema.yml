@@ -1,0 +1,73 @@
+version: 2
+
+models:
+
+  - name: stg_customer
+    columns:
+      - name: CUSTOMER_ID
+        data_tests:
+          - unique
+          - not_null
+
+  - name: stg_product
+    columns:
+      - name: PRODUCT_ID
+        data_tests:
+          - unique
+          - not_null
+
+  - name: stg_supplier
+    columns:
+      - name: SUPPLIER_ID
+        data_tests:
+          - unique
+          - not_null
+
+  - name: stg_facility
+    columns:
+      - name: FACILITY_ID
+        data_tests:
+          - unique
+          - not_null
+
+  - name: stg_date
+    columns:
+      - name: DATE_KEY
+        data_tests:
+          - unique
+          - not_null
+
+  - name: stg_sales
+    columns:
+      - name: SALES_ID
+        data_tests:
+          - unique
+          - not_null
+
+  - name: stg_inventory
+    columns:
+      - name: INVENTORY_ID
+        data_tests:
+          - unique
+          - not_null
+
+  - name: stg_procurement
+    columns:
+      - name: PROCUREMENT_ID
+        data_tests:
+          - unique
+          - not_null
+
+  - name: stg_production
+    columns:
+      - name: PRODUCTION_ID
+        data_tests:
+          - unique
+          - not_null
+
+  - name: stg_shipment
+    columns:
+      - name: SHIPMENT_ID
+        data_tests:
+          - unique
+          - not_null

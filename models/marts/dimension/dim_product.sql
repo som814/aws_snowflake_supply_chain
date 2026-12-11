@@ -1,0 +1,16 @@
+SELECT
+    PRODUCT_ID,
+    PRODUCT_KEY,
+    PRODUCT_NAME,
+    CATEGORY,
+    PRODUCT_LINE,
+    PRODUCT_SPEC,
+    COLOR,
+    UNIT_PRICE,
+    UNIT_COST,
+    WEIGHT_KG,
+    IMAGE_URL,
+
+    UNIT_PRICE - UNIT_COST AS UNIT_PROFIT
+
+FROM {{ ref('stg_product') }}

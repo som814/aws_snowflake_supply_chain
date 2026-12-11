@@ -1,0 +1,39 @@
+SELECT
+    S.SALES_ID,
+    S.ORDER_NUMBER,
+
+    D.FULL_DATE,
+    D.YEAR,
+    D.QUARTER,
+    D.MONTH_NAME,
+
+    C.CUSTOMER_ID,
+    C.CUSTOMER_NAME,
+    C.COUNTRY AS CUSTOMER_COUNTRY,
+    C.CHANNEL_TYPE,
+
+    P.PRODUCT_ID,
+    P.PRODUCT_NAME,
+    P.CATEGORY,
+    P.PRODUCT_LINE,
+
+    S.QUANTITY_SOLD,
+    S.UNIT_PRICE,
+    S.DISCOUNT_AMOUNT,
+    S.GROSS_REVENUE,
+    S.NET_REVENUE,
+    S.TOTAL_COST,
+    S.PROFIT,
+    S.PROFIT_MARGIN_PCT,
+    S.PROFIT_STATUS
+
+FROM {{ ref('stg_sales') }} S
+
+LEFT JOIN {{ ref('dim_date') }} D
+    ON S.DATE_KEY = D.DATE_KEY
+
+LEFT JOIN {{ ref('dim_customer') }} C
+    ON S.CUSTOMER_ID = C.CUSTOMER_ID
+
+LEFT JOIN {{ ref('dim_product') }} P
+    ON S.PRODUCT_ID = P.PRODUCT_ID   

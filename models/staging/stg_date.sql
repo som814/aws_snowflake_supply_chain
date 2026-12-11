@@ -1,0 +1,17 @@
+
+SELECT
+    DATE_KEY,
+    CAST(DATE AS DATE) AS FULL_DATE,
+    YEAR,
+    QUARTER,
+    MONTH,
+    TRIM(MONTH_NAME) AS MONTH_NAME,
+    WEEK,
+    DAY,
+    DAY_OF_WEEK,
+    TRIM(DAY_NAME) AS DAY_NAME,
+    IS_WEEKEND
+
+FROM {{ source('raw_supply_chain', 'DIM_DATE') }}
+
+WHERE DATE_KEY IS NOT NULL 

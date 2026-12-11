@@ -1,0 +1,38 @@
+version: 2
+source:
+  - name: raw_supply_chain
+    database: SUPPLY_CHAIN_DB
+    schema: RAW
+    description: "Raw source tables for the Supply Chain Data Warehouse"
+
+    tables:
+
+      - name: DIM_CUSTOMER
+        description: "Customer master data"
+
+      - name: DIM_DATE
+        description: "Date dimension data"
+
+      - name: DIM_FACILITY
+        description: "Facility master data"
+
+      - name: DIM_PRODUCT
+        description: "Product master data"
+
+      - name: DIM_SUPPLIER
+        description: "Supplier master data"
+
+      - name: FACT_INVENTORY
+        description: "Inventory stock information"
+
+      - name: FACT_PROCUREMENT
+        description: "Procurement and purchase order information"
+
+      - name: FACT_PRODUCTION
+        description: "Production and defective unit information"
+
+      - name: FACT_SALES
+        description: "Sales transaction information"
+
+      - name: FACT_SHIPMENT
+        description: "Shipment and delivery information"  

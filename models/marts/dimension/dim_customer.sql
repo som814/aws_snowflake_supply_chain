@@ -1,0 +1,9 @@
+SELECT
+    CUSTOMER_ID,
+    CUSTOMER_KEY,
+    CUSTOMER_NAME,
+    COUNTRY,
+    CHANNEL_TYPE,
+    CUSTOMER_SIZE,
+    ANNUAL_VOLUME_USD
+FROM {{ ref('stg_customer') }} 

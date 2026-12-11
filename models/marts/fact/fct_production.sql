@@ -1,0 +1,33 @@
+SELECT
+    PR.PRODUCTION_ID,
+    PR.BATCH_NUMBER,
+
+    D.FULL_DATE,
+    D.YEAR,
+    D.MONTH_NAME,
+
+    P.PRODUCT_ID,
+    P.PRODUCT_NAME,
+    P.CATEGORY,
+
+    F.FACILITY_ID,
+    F.FACILITY_NAME,
+    F.COUNTRY,
+    F.CITY,
+
+    PR.QUANTITY_PRODUCED,
+    PR.DEFECTIVE_UNITS,
+    PR.GOOD_UNITS,
+    PR.DEFECT_RATE_PCT,
+    PR.CALCULATED_DEFECT_RATE
+
+FROM {{ ref('stg_production') }} PR
+
+LEFT JOIN {{ ref('dim_date') }} D
+    ON PR.DATE_KEY = D.DATE_KEY
+
+LEFT JOIN {{ ref('dim_product') }} P
+    ON PR.PRODUCT_ID = P.PRODUCT_ID
+
+LEFT JOIN {{ ref('dim_facility') }} F
+    ON PR.FACILITY_ID = F.FACILITY_ID 

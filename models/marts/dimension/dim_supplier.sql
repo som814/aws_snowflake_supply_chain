@@ -1,0 +1,10 @@
+SELECT
+    SUPPLIER_ID,
+    SUPPLIER_KEY,
+    SUPPLIER_NAME,
+    COUNTRY,
+    CITY,
+    SPECIALTY,
+    SUPPLIER_TIER,
+    AVG_QUALITY_SCORE
+FROM {{ ref('stg_supplier') }} 
